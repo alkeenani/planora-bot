@@ -31,7 +31,8 @@ async function downloadFile(url, path) {
 async function convertSpeechToText(fileId) {
     console.log("Fetching voice message from Telegram for Groq Whisper...");
     
-    const apiKey = process.env.GEMINI_API_KEY; // Using the same key from .env (which is now Groq)
+    // Groq API key: GROQ_API_KEY is primary; GEMINI_API_KEY is a legacy fallback.
+    const apiKey = process.env.GROQ_API_KEY || process.env.GEMINI_API_KEY;
     if (!apiKey || !apiKey.startsWith('gsk_')) {
         console.error("Invalid or missing Groq API Key in speechToText.");
         return null;

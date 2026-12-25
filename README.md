@@ -59,11 +59,11 @@ Create a `.env` file (never commit it — it is git-ignored):
 
 ```env
 TELEGRAM_BOT_TOKEN=your-telegram-bot-token
-GEMINI_API_KEY=your-groq-api-key
+GROQ_API_KEY=your-groq-api-key
 PORT=3000
 ```
 
-> Note: the Groq key is read from `GEMINI_API_KEY` for historical reasons — the code validates that it starts with `gsk_`. Renaming the variable is a known cleanup.
+> Note: `GROQ_API_KEY` is the primary variable for the Groq key (the code validates that it starts with `gsk_`). For backward compatibility with existing deployments, the legacy `GEMINI_API_KEY` name is still accepted as a fallback if `GROQ_API_KEY` is not set.
 
 ```bash
 npm start        # node server.js

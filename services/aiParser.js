@@ -3,8 +3,9 @@ const axios = require('axios');
 async function parseTaskFromText(text) {
     console.log("Parsing text with Groq (Llama):", text);
     
-    // Check if Groq API Key exists (using the same env variable for now to prevent breaking other things)
-    const apiKey = process.env.GEMINI_API_KEY;
+    // Groq API key: GROQ_API_KEY is primary; GEMINI_API_KEY is a legacy
+    // fallback (the key was historically stored under that name).
+    const apiKey = process.env.GROQ_API_KEY || process.env.GEMINI_API_KEY;
     if (!apiKey || !apiKey.startsWith('gsk_')) {
         console.error("Invalid or missing Groq API Key.");
         throw new Error("Invalid Groq API Key. Must start with 'gsk_'.");
